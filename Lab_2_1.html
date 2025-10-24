@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение автомобилей Lamborghini, Voyah и Jaguar</title>
+    <style>
+        body {
+            background-color: #f5f5dc; /* Молочный фон */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1a237e; /* Темно-синий */
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #1a237e; /* Темно-синий */
+            text-align: center;
+        }
+        
+        h3 {
+            color: #b71c1c; /* Темно-красный */
+            border-bottom: 2px solid #b71c1c;
+            padding-bottom: 5px;
+            text-align: center;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        caption {
+            margin-bottom: 10px;
+        }
+        
+        th, td {
+            border: 1px solid #1a237e; /* Синяя граница */
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #1a237e; /* Темно-синий */
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #e3f2fd; /* Светло-синий */
+        }
+        
+        tr:nth-child(odd) {
+            background-color: white;
+        }
+        
+        tfoot td {
+            background-color: #e3f2fd; /* Светло-синий */
+            font-style: italic;
+        }
+        
+        .price {
+            color: #b71c1c; /* Красный для цен */
+            font-weight: bold;
+        }
+        
+        .highlight {
+            color: #b71c1c; /* Красный для выделения */
+            font-weight: bold;
+        }
+        
+        .manufacturers-container {
+            margin-top: 30px;
+        }
+        
+        .manufacturer-card {
+            background-color: white;
+            border: 1px solid #1a237e;
+            border-radius: 5px;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .manufacturer-summary {
+            background-color: #1a237e;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+            border: none;
+            outline: none;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .manufacturer-summary:hover {
+            background-color: #283593;
+        }
+        
+        .manufacturer-summary::after {
+            content: '+';
+            font-size: 1.5em;
+            transition: transform 0.3s;
+        }
+        
+        .manufacturer-card.active .manufacturer-summary::after {
+            content: '-';
+        }
+        
+        .manufacturer-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+        
+        .manufacturer-card.active .manufacturer-content {
+            max-height: 500px;
+            padding: 20px;
+        }
+        
+        .manufacturer-content ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        
+        .manufacturer-content li {
+            margin-bottom: 8px;
+        }
+        
+        .manufacturer-content a {
+            color: #b71c1c; /* Темно-красный */
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .manufacturer-content a:hover {
+            text-decoration: underline;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #1a237e, #b71c1c, #1a237e);
+            margin: 20px 0;
+        }
+        
+        .table-container {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Сравнительный анализ автомобилей премиум-класса</h1>
+        
+        <p>В данной таблице представлено сравнение характеристик автомобилей трех известных марок: <strong style="color: #1a237e;">Lamborghini</strong>, <strong style="color: #1a237e;">Voyah</strong> и <strong style="color: #1a237e;">Jaguar</strong>.</p>
+        
+        <hr>
+        
+        <div class="table-container">
+            <table>
+                <caption><h2>Сравнительная таблица характеристик автомобилей</h2></caption>
+                
+                <thead>
+                    <tr>
+                        <th>Характеристика</th>
+                        <th>Lamborghini</th>
+                        <th>Voyah</th>
+                        <th>Jaguar</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    <tr>
+                        <td><strong>Самая дорогая модель</strong></td>
+                        <td>Lamborghini Veneno <span class="price">(4.5 млн $)</span></td>
+                        <td>Voyah Dream <span class="price">(70,000 $)</span></td>
+                        <td>Jaguar XJ <span class="price">(120,000 $)</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Самая дешёвая модель</strong></td>
+                        <td>Lamborghini Huracán <span class="price">(200,000 $)</span></td>
+                        <td>Voyah FREE <span class="price">(50,000 $)</span></td>
+                        <td>Jaguar E-Pace <span class="price">(40,000 $)</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Двигатель</strong></td>
+                        <td>V10, 5.2 л (Huracán)</td>
+                        <td>Электрический</td>
+                        <td>V6, 3.0 л (XJ)</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Расход топлива</strong></td>
+                        <td>15 л/100 км (город) / 9 л/100 км (трасса)</td>
+                        <td><span class="highlight">0 л/100 км</span> (электромобиль)</td>
+                        <td>12 л/100 км (город) / 7 л/100 км (трасса)</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Максимальная скорость</strong></td>
+                        <td><span class="highlight">325 км/ч</span> (Huracán)</td>
+                        <td>200 км/ч</td>
+                        <td>250 км/ч (XJ)</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Экологические сертификаты</strong></td>
+                        <td>Euro 6</td>
+                        <td><span class="highlight">Eco-friendly</span> (электромобиль)</td>
+                        <td>Euro 6</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Гарантийный срок</strong></td>
+                        <td>3 года</td>
+                        <td><span class="highlight">5 лет</span></td>
+                        <td>3 года</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Тип коробки передач</strong></td>
+                        <td>Автоматическая</td>
+                        <td>Автоматическая</td>
+                        <td>Автоматическая</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Количество передач</strong></td>
+                        <td>7</td>
+                        <td>1 (редуктор)</td>
+                        <td>8</td>
+                    </tr>
+                </tbody>
+                
+                <tfoot>
+                    <tr>
+                        <td colspan="4" style="text-align: center;">
+                            <em>Данные актуальны на 2024 год</em>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+        <br>
+        
+        <div>
+            <h3>Дополнительная информация о производителях</h3>
+            
+            <div class="manufacturers-container">
+                <div class="manufacturer-card">
+                    <button class="manufacturer-summary">Lamborghini</button>
+                    <div class="manufacturer-content">
+                        <p>Итальянская компания, основанная в 1963 году Ферруччо Ламборгини. Специализируется на производстве суперкаров класса люкс.</p>
+                        <p><strong>Интересные факты:</strong></p>
+                        <ul>
+                            <li>Компания была основана после спора Ферруччо Ламборгини с Энцо Феррари о качестве сцепления в его автомобиле.</li>
+                            <li>Ламборгини изначально производил тракторы, и первый автомобиль компании был создан как ответ Ferrari.</li>
+                            <li>Названия моделей Lamborghini традиционно связаны с боевыми быками и корридой.</li>
+                            <li>Lamborghini Veneno был выпущен ограниченным тиражом всего в 3 экземпляра.</li>
+                        </ul>
+                        <a href="https://www.lamborghini.com" target="_blank">Официальный сайт</a>
+                    </div>
+                </div>
+                
+                <div class="manufacturer-card">
+                    <button class="manufacturer-summary">Voyah</button>
+                    <div class="manufacturer-content">
+                        <p>Китайский производитель премиальных электромобилей, основанный в 2018 году. Входит в состав Dongfeng Motor Corporation.</p>
+                        <p><strong>Интересные факты:</strong></p>
+                        <ul>
+                            <li>Voyah — относительно новый бренд, представленный в 2020 году, но уже завоевавший признание на рынке электромобилей.</li>
+                            <li>Название "Voyah" происходит от английского слова "voyage" (путешествие), символизируя стремление компании к инновациям.</li>
+                            <li>Voyah является суббрендом китайской государственной автомобильной компании Dongfeng Motor Corporation.</li>
+                            <li>Компания планирует выпускать только электрические и гибридные автомобили, полностью отказавшись от ДВС.</li>
+                        </ul>
+                        <a href="https://www.voyah.global" target="_blank">Официальный сайт</a>
+                    </div>
+                </div>
+                
+                <div class="manufacturer-card">
+                    <button class="manufacturer-summary">Jaguar</button>
+                    <div class="manufacturer-content">
+                        <p>Британская автомобилестроительная компания, основанная в 1922 году. Известна производством автомобилей бизнес- и премиум-класса.</p>
+                        <p><strong>Интересные факты:</strong></p>
+                        <ul>
+                            <li>Изначально компания называлась Swallow Sidecar Company и производила мотоциклетные коляски.</li>
+                            <li>Логотип Jaguar изображает прыгающего ягуара — одного из самых грациозных и быстрых животных в мире.</li>
+                            <li>В 1950-х и 1960-х годах автомобили Jaguar доминировали в гонках "24 часа Ле-Мана".</li>
+                            <li>Jaguar был приобретен индийской компанией Tata Motors в 2008 году.</li>
+                        </ul>
+                        <a href="https://www.jaguar.com" target="_blank">Официальный сайт</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <p><i>Примечание: все цены и характеристики указаны для базовых моделей и могут изменяться в зависимости от комплектации.</i></p>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const manufacturerCards = document.querySelectorAll('.manufacturer-card');
+            
+            manufacturerCards.forEach(card => {
+                const summary = card.querySelector('.manufacturer-summary');
+                
+                summary.addEventListener('click', function() {
+                    // Если текущая карточка уже активна, закрываем её
+                    if (card.classList.contains('active')) {
+                        card.classList.remove('active');
+                    } else {
+                        // Закрываем все остальные карточки
+                        manufacturerCards.forEach(otherCard => {
+                            otherCard.classList.remove('active');
+                        });
+                        
+                        // Открываем текущую карточку
+                        card.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
